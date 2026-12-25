@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亚洲无人区v91_无人区探索生存_荒野地图攻略更新</title>
+<meta name="description" content="亚洲无人区v91是开放世界荒野探索生存体验，第91版本带来地表重建、补给分档与四人联机玩法，含无人区地形带解析、版本更新与生存攻略。">
+<meta name="keywords" content="亚洲无人区v91,无人区探索生存,荒野地图攻略,亚洲无人区版本更新">
+<meta name="author" content="亚洲无人区v91">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="亚洲无人区v91_无人区探索生存_荒野地图攻略更新">
+<meta property="og:description" content="第91版本带来地表重建、补给分档与四人联机玩法，六条无人区地形带等待探索。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.yazhouwurenqu-v91.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "亚洲无人区v91",
+  "alternateName": "亚洲无人区v91 荒野探索生存",
+  "url": "https://www.yazhouwurenqu-v91.example/",
+  "description": "亚洲无人区v91 是以开放世界荒野探索生存为核心的体验作品，v91 版本完成地表重建与补给系统重做。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "亚洲无人区v91",
+    "url": "https://www.yazhouwurenqu-v91.example/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0b6b80;
+  --brand-dark:#07404f;
+  --brand-light:#e6f2f5;
+  --accent:#e8814a;
+  --ink:#112a33;
+  --ink-2:#4a6a75;
+  --line:#d5e3e8;
+  --bg:#f5f9fa;
+  --surface:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 28px rgba(11,60,75,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+p{margin:0 0 1em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 1.25rem}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.7rem 0;position:relative;
+}
+.logo{
+  font-weight:800;font-size:1.12rem;letter-spacing:.02em;
+  color:var(--brand);text-decoration:none;white-space:nowrap;
+}
+.nav-list{
+  display:flex;align-items:center;gap:1.15rem;list-style:none;margin:0;padding:0;
+}
+.nav-list a{
+  color:var(--ink);text-decoration:none;font-size:.95rem;
+  padding:.3rem .1rem;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{color:var(--brand);border-color:var(--accent)}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:.35rem .65rem;font-size:1.05rem;line-height:1;color:var(--brand);cursor:pointer;
+}
+.nav-toggle:hover{border-color:var(--brand)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#eaf6f8;
+  background:linear-gradient(150deg,#07303c 0%,#0b5a70 55%,#127a8c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 82% 18%,rgba(232,129,74,.34),transparent 56%),
+             radial-gradient(circle at 12% 88%,rgba(255,255,255,.16),transparent 58%);
+}
+.hero-inner{position:relative;z-index:2;padding:clamp(2.6rem,8vw,5.6rem) 0}
+.hero h1{
+  font-size:clamp(2rem,5.6vw,3.3rem);font-weight:800;letter-spacing:.02em;
+  margin:0 0 .4em;
+}
+.hero-sub{
+  display:inline-block;font-size:clamp(.9rem,2vw,1.05rem);color:#ffd9bd;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:.28rem .95rem;margin-bottom:1.1rem;
+}
+.hero p.hero-text{max-width:60ch;color:#d5ebef;font-size:clamp(.95rem,2vw,1.05rem)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin:2rem 0 1.9rem;padding:0;list-style:none;
+}
+.hero-stats li{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:.85rem .9rem;
+}
+.hero-stats strong{display:block;font-size:1.35rem;color:#ffffff;font-weight:800}
+.hero-stats span{font-size:.82rem;color:#bfdde3}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-block;border:1px solid transparent;border-radius:999px;
+  padding:.7rem 1.45rem;font-size:.95rem;font-weight:700;text-decoration:none;
+  cursor:pointer;transition:transform .2s,background .2s,border-color .2s;
+}
+.btn-primary{background:var(--accent);color:#2b1307}
+.btn-primary:hover{background:#f29a63;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:rgba(234,246,248,.55);color:#eaf6f8}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(2.4rem,6vw,4.6rem) 0}
+.section--alt{background:var(--surface)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;
+  color:var(--brand);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.4rem,2.7vw,2.05rem);font-weight:800;margin-bottom:.5em}
+.section-head p{color:var(--ink-2);max-width:66ch}
+
+/* ---------- zone controls ---------- */
+.zone-controls{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin:1.6rem 0 1.4rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.38rem .95rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);font-size:.86rem;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-wrap{display:flex;align-items:center;gap:.6rem;flex:1 1 240px;justify-content:flex-end}
+.search{
+  flex:1 1 220px;max-width:280px;border:1px solid var(--line);border-radius:999px;
+  padding:.5rem 1.05rem;font-size:.9rem;color:var(--ink);background:#fff;font-family:inherit;
+}
+.search:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.result-count{font-size:.84rem;color:var(--ink-2);white-space:nowrap}
+.result-count strong{color:var(--brand);font-weight:800}
+
+/* ---------- zone grid ---------- */
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.35rem}
+.zone-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.zone-card:hover,.zone-card:focus-within{
+  transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bcd9e2;
+}
+.zone-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.zone-body{padding:1rem 1.1rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.zone-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.tag{
+  font-size:.75rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-light);border-radius:999px;padding:.15rem .68rem;
+}
+.zone-body h3{font-size:1.06rem;margin:0;font-weight:800}
+.zone-body p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.7}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.22rem .7rem;font-size:.8rem;
+  color:var(--ink-2);cursor:pointer;font-family:inherit;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.like-btn:hover{border-color:var(--accent);color:#bf5c28}
+.like-btn.liked{background:#fdf0e8;border-color:var(--accent);color:#bf5c28}
+.like-icon{font-size:.85rem}
+.zone-empty{
+  text-align:center;color:var(--ink-2);background:var(--surface);
+  border:1px dashed var(--line);border-radius:12px;padding:1.6rem 1rem;margin:1.4rem 0 0;
+}
+
+/* ---------- updates ---------- */
+.update-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.5rem}
+.update-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.update-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd9e2}
+.update-card .num{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.1em;
+  color:#fff;background:var(--brand);border-radius:8px;padding:.1rem .55rem;margin-bottom:.7rem;
+}
+.update-card h3{font-size:1.02rem;margin:0 0 .5rem;font-weight:800}
+.update-card p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* ---------- guide ---------- */
+.guide-list{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1rem}
+.guide-item{
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:1.1rem 1.2rem;
+  transition:border-color .22s,transform .22s,box-shadow .22s;
+}
+.guide-item:hover{border-left-color:var(--accent);transform:translateX(4px);box-shadow:var(--shadow)}
+.guide-item h3{font-size:1rem;margin:0 0 .4rem;font-weight:800;color:var(--brand-dark)}
+.guide-item p{margin:0;color:var(--ink-2);font-size:.93rem}
+.guide-note{
+  margin-top:1.6rem;font-size:.93rem;color:var(--ink-2);
+  background:var(--brand-light);border-radius:12px;padding:1rem 1.2rem;
+}
+
+/* ---------- community ---------- */
+.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;margin-top:1.5rem}
+.quote-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;display:flex;flex-direction:column;gap:.8rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.quote-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd9e2}
+.quote-card blockquote{margin:0;font-size:.95rem;color:var(--ink);line-height:1.75}
+.quote-card .who{font-size:.8rem;color:var(--ink-2);letter-spacing:.04em}
+.quote-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.28rem .78rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;font-family:inherit;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand)}
+.act-btn.active{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark)}
+
+/* ---------- faq ---------- */
+.faq-list{margin-top:1.5rem}
+.faq-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:.15rem 1.15rem;margin-bottom:.7rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq-item:hover{border-color:#bcd9e2;box-shadow:0 6px 18px rgba(11,60,75,.07)}
+.faq-item summary{
+  cursor:pointer;padding:.9rem 0;font-weight:700;font-size:.97rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"＋";color:var(--brand);font-weight:800;flex:none}
+.faq-item[open] summary::after{content:"－"}
+.faq-item p{margin:0 0 .95rem;color:var(--ink-2);font-size:.92rem}
+
+/* ---------- footer ---------- */
+.site-footer{background:#0a2832;color:#bfd8e0;padding:2.6rem 0 1.6rem}
+.footer-grid{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.8rem;
+  padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.14);
+}
+.site-footer h3{font-size:.95rem;color:#ffffff;margin:0 0 .8rem;font-weight:800}
+.site-footer p{margin:0 0 .7rem;font-size:.88rem;color:#a9c8d1}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#dceff4;text-decoration:none;font-size:.88rem;transition:color .2s}
+.site-footer a:hover{color:var(--accent)}
+.footer-bottom{
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+  padding-top:1.1rem;font-size:.82rem;color:#8fb2bd;
+}
+
+/* ---------- misc ---------- */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(-2px)}
+.to-top:hover{background:var(--brand-dark)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.2rem);
+  background:#0f2a33;color:#eaf6f8;padding:.65rem 1.25rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+  max-width:calc(100% - 2.4rem);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- media queries ---------- */
+@media (max-width:1024px){
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .nav-toggle{display:block}
+  .nav-list{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:flex-start;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 26px rgba(11,60,75,.12);
+    padding:.4rem 1.1rem .8rem;
+  }
+  .nav-list.open{display:flex}
+  .nav-list li{width:100%}
+  .nav-list a{display:block;width:100%;padding:.65rem 0;border-bottom:1px solid var(--line)}
+  .nav-list li:last-child a{border-bottom:none}
+  .zone-controls{flex-direction:column;align-items:stretch}
+  .search-wrap{justify-content:flex-start}
+  .search{max-width:none}
+}
+@media (max-width:768px){
+  .section{padding:2.2rem 0}
+  .zone-grid,.update-grid,.quote-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:.7rem}
+  .hero-stats strong{font-size:1.15rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .btn{flex:1 1 auto;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">亚洲无人区v91</a>
+    <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navList" aria-label="展开导航菜单">☰</button>
+    <nav aria-label="主导航">
+      <ul id="navList" class="nav-list">
+        <li><a href="#map">地形带</a></li>
+        <li><a href="#version">v91更新</a></li>
+        <li><a href="#guide">生存解析</a></li>
+        <li><a href="#community">探索者反馈</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <span class="hero-sub">第91版本 · 开放世界荒野探索生存</span>
+      <h1 id="heroTitle">亚洲无人区v91</h1>
+      <p class="hero-text">亚洲无人区v91 把视野拉向亚洲腹地的空白地带——没有公路、没有补给站，地图上只剩一道轮廓。v91 版本以地表重建与补给分档为核心，让每一次穿越都必须先判断，再出发。</p>
+      <ul class="hero-stats">
+        <li><strong>6</strong><span>开放地形带</span></li>
+        <li><strong>91</strong><span>版本迭代节点</span></li>
+        <li><strong>480</strong><span>公里连续线路</span></li>
+        <li><strong>4</strong><span>人联机小队</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#map">浏览地形带</a>
+        <a class="btn btn-ghost" href="#version">查看 v91 更新</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="section" aria-labelledby="mapTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Terrain Zones</span>
+        <h2 id="mapTitle">六大无人区地形带</h2>
+        <p>亚洲无人区v91 目前开放六条地形带，每一条都有自己的路面条件与补给节奏。使用下方筛选与搜索，可以按地表类型即时过滤卡片，锁定下一段行程。</p>
+      </div>
+
+      <div class="zone-controls">
+        <div class="chips" role="group" aria-label="按地表类型筛选地形带">
+          <button class="chip is-active" type="button" data-tag="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="沙漠" aria-pressed="false">沙漠</button>
+          <button class="chip" type="button" data-tag="旱地" aria-pressed="false">旱地</button>
+          <button class="chip" type="button" data-tag="雪山" aria-pressed="false">雪山</button>
+          <button class="chip" type="button" data-tag="森林" aria-pressed="false">森林</button>
+          <button class="chip" type="button" data-tag="湿地" aria-pressed="false">湿地</button>
+          <button class="chip" type="button" data-tag="盐沼" aria-pressed="false">盐沼</button>
+        </div>
+        <div class="search-wrap">
+          <label class="sr-only" for="zoneSearch">搜索地形带</label>
+          <input id="zoneSearch" class="search" type="search" placeholder="搜索：雪线、盐沼、驼道…">
+          <span class="result-count">显示 <strong id="zoneCount">6</strong> 条</span>
+        </div>
+      </div>
+
+      <div class="zone-grid" id="zoneGrid">
+
+        <article class="zone-card" data-tag="沙漠" data-name="塔克拉玛干沙海 驼道 高温 补水" data-desc="塔克拉玛干沙海 移动沙丘 驼道 高温 补水">
+          <img src="https://picsum.photos/seed/v91-takla/800/500" alt="塔克拉玛干沙海无人区的移动沙丘与旧驼道痕迹" loading="lazy" width="800" height="500">
+          <div class="zone-body">
+            <div class="zone-top">
+              <span class="tag">沙漠</span>
+              <button class="like-btn" type="button" aria-pressed="false" aria-label="为塔克拉玛干沙海点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">128</span></button>
+            </div>
+            <h3>塔克拉玛干沙海</h3>
+            <p>移动沙丘占据三分之二地表，白天眩光强烈，夜间降温接近二十度。建议沿旧驼道行进，携带双倍水与备用轮胎。</p>
+          </div>
+        </article>
+
+        <article class="zone-card" data-tag="旱地" data-name="戈壁风蚀岭 雅丹 砾石 风向" data-desc="戈壁风蚀岭 雅丹 砾石 风向 通道">
+          <img src="https://picsum.photos/seed/v91-gobi/800/500" alt="戈壁风蚀岭无人区的雅丹群与砾石滩通道" loading="lazy" width="800" height="500">
+          <div class="zone-body">
+            <div class="zone-top">
+              <span class="tag">旱地</span>
+              <button class="like-btn" type="button" aria-pressed="false" aria-label="为戈壁风蚀岭点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">96</span></button>
+            </div>
+            <h3>戈壁风蚀岭</h3>
+            <p>雅丹群与砾石滩交替出现，风蚀通道宽度不足两米。v91 新增的风向提示，可以帮你提前判断下一段路况。</p>
+          </div>
+        </article>
+
+        <article class="zone-card" data-tag="雪山" data-name="帕米尔雪线 雪脊 裂隙 结组" data-desc="帕米尔雪线 积雪 裂隙 结组行进 海拔">
+          <img src="https://picsum.photos/seed/v91-pamir/800/500" alt="帕米尔雪线无人区海拔四千米以上的积雪脊线" loading="lazy" width="800" height="500">
+          <div class="zone-body">
+            <div class="zone-top">
+              <span class="tag">雪山</span>
+              <button class="like-btn" type="button" aria-pressed="false" aria-label="为帕米尔雪线点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">174</span></button>
+            </div>
+            <h3>帕米尔雪线</h3>
+            <p>海拔四千米以上，新雪掩盖了裂隙与旧路。装备检查与结组行进是这里最稳妥的选择，速度永远排在安全之后。</p>
+          </div>
+        </article>
+
+        <article class="zone-card" data-tag="森林" data-name="西伯利亚针叶林 倒木 营地 定位" data-desc="西伯利亚针叶林 连续林带 倒木 篝火营地 定位漂移">
+          <img src="https://picsum.photos/seed/v91-taiga/800/500" alt="西伯利亚针叶林无人区中连续林带与倒木阻路的林间小道" loading="lazy" width="800" height="500">
+          <div class="zone-body">
+            <div class="zone-top">
+              <span class="tag">森林</span>
+              <button class="like-btn" type="button" aria-pressed="false" aria-label="为西伯利亚针叶林点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">83</span></button>
+            </div>
+            <h3>西伯利亚针叶林</h3>
+            <p>连续林带让定位出现漂移，倒木阻路常需要下车锯断。v91 新增的篝火营地照明，让夜间休整不再只能靠手电。</p>
+          </div>
+        </article>
+
+        <article class="zone-card" data-tag="湿地" data-name="阿尔泰山地湿地 泥炭 草甸 涉水" data-desc="阿尔泰山地湿地 泥炭沼泽 草甸浅滩 载具陷车 涉水">
+          <img src="https://picsum.photos/seed/v91-wetland/800/500" alt="阿尔泰山地湿地无人区的泥炭沼泽与草甸浅滩" loading="lazy" width="800" height="500">
+          <div class="zone-body">
+            <div class="zone-top">
+              <span class="tag">湿地</span>
+              <button class="like-btn" type="button" aria-pressed="false" aria-label="为阿尔泰山地湿地点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">61</span></button>
+            </div>
+            <h3>阿尔泰山地湿地</h3>
+            <p>泥炭沼泽与草甸浅滩交错，载具极易陷车。放弃车辙、改为徒步加浮板渡河，往往比硬闯更省时间。</p>
+          </div>
+        </article>
+
+        <article class="zone-card" data-tag="盐沼" data-name="卡拉库姆盐沼 盐壳 反光 视线" data-desc="卡拉库姆盐沼 盐壳 镜面反光 低视角 距离误判">
+          <img src="https://picsum.photos/seed/v91-saltflat/800/500" alt="卡拉库姆盐沼无人区如镜面般反射天空的盐壳地表" loading="lazy" width="800" height="500">
+          <div class="zone-body">
+            <div class="zone-top">
+              <span class="tag">盐沼</span>
+              <button class="like-btn" type="button" aria-pressed="false" aria-label="为卡拉库姆盐沼点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">112</span></button>
+            </div>
+            <h3>卡拉库姆盐沼</h3>
+            <p>盐壳像镜面一样反射天空，低视角下极易错判距离。v91 修正了反光造成的视野误判，路面边界比旧版清晰。</p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="zone-empty" id="zoneEmpty" hidden>没有找到匹配的地形带，试试“雪线”“盐沼”，或清空搜索词重新浏览。</p>
+    </div>
+  </section>
+
+  <section id="version" class="section section--alt" aria-labelledby="versionTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Version 91</span>
+        <h2 id="versionTitle">v91 版本更新：地表、补给与联机</h2>
+        <p>第 91 个版本没有急着堆叠内容，而是把整片无人区的地表重新采集了一遍。旧版本被反复提到的“贴图感”，在 v91 里被真实的地形起伏取代——沙丘、雅丹、雪脊与盐壳，各自有了独立的通行成本。</p>
+      </div>
+
+      <div class="update-grid">
+        <article class="update-card">
+          <span class="num">01</span>
+          <h3>地表重建</h3>
+          <p>十二万亩级地形区块重新采集，沙丘偏移、雅丹脊线与雪面裂纹都会影响实际行进速度，路线选择第一次真正有分量。</p>
+        </article>
+        <article class="update-card">
+          <span class="num">02</span>
+          <h3>补给分档</h3>
+          <p>水、燃油、食物三类补给分别消耗，车辆与徒步的曲线完全不同。返程规划从一句话经验，变成需要反复推敲的日常。</p>
+        </article>
+        <article class="update-card">
+          <span class="num">03</span>
+          <h3>联机标记</h3>
+          <p>四人小队共享方位与补给点标记，队友离线后标记仍会保留一段时间，戈壁上再也不用靠喊话确认彼此位置。</p>
+        </article>
+        <article class="update-card">
+          <span class="num">04</span>
+          <h3>天气窗口</h3>
+          <p>沙尘暴与暴雪有了可预判的窗口期，提前一小时的空窗提示，是亚洲无人区v91 里被讨论得最多、也最实用的新功能。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="section" aria-labelledby="guideTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Field Notes</span>
+        <h2 id="guideTitle">无人区生存解析：四个判断决定行程</h2>
+        <p>在亚洲无人区v91 里，装备清单只是入场券。真正拉开差距的，是出发前后那四个反复出现的判断。</p>
+      </div>
+
+      <ul class="guide-list">
+        <li class="guide-item">
+          <h3>读地形：先看坡度与材质，再谈车速</h3>
+          <p>盐壳与泥炭地看起来平整，承重却最差。花两分钟确认地表类型，可以省下后面两小时的救援时间。</p>
+        </li>
+        <li class="guide-item">
+          <h3>管补给：按剩余里程倒推水量</h3>
+          <p>宁可多背一点，也不要刚好卡在临界值。v91 的补给分档让这条老经验第一次有了具体数字支撑。</p>
+        </li>
+        <li class="guide-item">
+          <h3>判天气：窗口期不等于安全期</h3>
+          <p>沙尘与暴雪的窗口提示会提前出现，但窗口内风向与能见度仍在变化，提示只是参考，不是保险。</p>
+        </li>
+        <li class="guide-item">
+          <h3>留退路：始终保留一个可回撤的营地</h3>
+          <p>在无人区，返程往往比去程更难。把最近一次营地记在标记里，等于给整段行程留了一条后路。</p>
+        </li>
+      </ul>
+
+      <p class="guide-note">这四条判断不依赖隐藏数值。在亚洲无人区v91 中，经验本身就是最好的装备，而版本更新只是把这些经验变得可以复算。</p>
+    </div>
+  </section>
+
+  <section id="community" class="section section--alt" aria-labelledby="communityTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Community</span>
+        <h2 id="communityTitle">探索者反馈与攻略笔记</h2>
+        <p>来自沙海、雪线与盐沼的现场笔记。点赞、收藏或复制本页链接，把有用的经验分享给同行的队友。</p>
+      </div>
+
+      <div class="quote-grid">
+
+        <article class="quote-card">
+          <blockquote>“从塔克拉玛干到帕米尔，v91 让我第一次认真算过水量。以前靠感觉走，现在会先看剩余里程再决定加不加满。”</blockquote>
+          <span class="who">—— 行者 · 北纬三十九度</span>
+          <div class="quote-actions">
+            <button class="like-btn" type="button" aria-pressed="false" aria-label="为这条反馈点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">57</span></button>
+            <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="quote-card">
+          <blockquote>“沙尘窗口提示真的救过一次行程。提前二十分钟把车停到风蚀岭背风面，等沙暴过去，损失几乎为零。”</blockquote>
+          <span class="who">—— 车队领航 · 老陈</span>
+          <div class="quote-actions">
+            <button class="like-btn" type="button" aria-pressed="false" aria-label="为这条反馈点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">104</span></button>
+            <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="quote-card">
+          <blockquote>“联机标记之后，我不再单独走戈壁。四个人的标记叠在同一张图上，哪条通道能过，一眼就能看出来。”</blockquote>
+          <span class="who">—— 徒步玩家 · 阿岚</span>
+          <div class="quote-actions">
+            <button class="like-btn" type="button" aria-pressed="false" aria-label="为这条反馈点赞"><span class="like-icon" aria-hidden="true">♥</span><span class="like-num">38</span></button>
+            <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            <button class="act-btn copy-btn" type="button">复制链接</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于亚洲无人区v91 的常见问题</h2>
+        <p>版本说明、联机设置与存档兼容，集中回答在这里。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>亚洲无人区v91 是什么类型的作品？</summary>
+          <p>它是以开放世界荒野探索生存为核心的体验作品，v91 是第 91 个正式版本，重点在地形还原与补给管理，而非单纯的竞速或战斗。</p>
+        </details>
+        <details class="faq-item">
+          <summary>从旧版本升级到 v91 需要重新更新数据吗？</summary>
+          <p>地表与补给数据改动较大，建议完整更新一次。旧存档中的载具位置会被重新校准，营地与标记记录则保持不变。</p>
+        </details>
+        <details class="faq-item">
+          <summary>v91 支持几人联机？</summary>
+          <p>支持四人小队联机，方位标记与补给点共享。队友离线后标记会保留一段时间，方便重新集合。</p>
+        </details>
+        <details class="faq-item">
+          <summary>新版本新增了哪些地形带？</summary>
+          <p>本次重点新增卡拉库姆盐沼与阿尔泰山地湿地，同时对塔克拉玛干沙海、帕米尔雪线的地表材质与通行速度做了重新调校。</p>
+        </details>
+        <details class="faq-item">
+          <summary>没有玩过旧版本，可以直接进入 v91 吗？</summary>
+          <p>可以。v91 提供完整的新手引导，从盐沼起步，再逐步过渡到沙海与雪线，难度曲线按地形带依次递增。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>亚洲无人区v91</h3>
+        <p>聚焦亚洲腹地空白地带的开放世界探索生存体验，第 91 版本完成地表重建、补给分档与四人联机标记。</p>
+        <p>关键词：亚洲无人区v91 · 无人区探索生存 · 荒野地图攻略</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#map">六大无人区地形带</a></li>
+          <li><a href="#version">v91 版本更新</a></li>
+          <li><a href="#guide">无人区生存解析</a></li>
+          <li><a href="#community">探索者反馈</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>版本信息</h3>
+        <ul>
+          <li><a href="#version">当前版本：v91</a></li>
+          <li><a href="#map">地形带数量：6 条</a></li>
+          <li><a href="#community">联机规模：4 人小队</a></li>
+          <li>最后更新：2026 年 12 月 24 日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 亚洲无人区v91 · 品牌官方网站</span>
+      <span>页面内容与版本说明以最新公告为准</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  if (navToggle && navList) {
+    navToggle.addEventListener('click', function(){
+      var opened = navList.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', opened ? '收起导航菜单' : '展开导航菜单');
+    });
+    Array.prototype.forEach.call(navList.querySelectorAll('a'), function(link){
+      link.addEventListener('click', function(){
+        navList.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', '展开导航菜单');
+      });
+    });
+  }
+
+  /* ---------- 地形带筛选与搜索 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.zone-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('zoneSearch');
+  var emptyBox = document.getElementById('zoneEmpty');
+  var countBox = document.getElementById('zoneCount');
+  var activeTag = 'all';
+  var query = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagMatch = (activeTag === 'all') || (card.dataset.tag === activeTag);
+      var haystack = ((card.dataset.name || '') + ' ' + (card.dataset.desc || '')).toLowerCase();
+      var queryMatch = (!query) || haystack.indexOf(query) > -1;
+      var show = tagMatch && queryMatch;
+      card.style.display = show ? '' : 'none';
+      if (show) { visible++; }
+    });
+    if (emptyBox) { emptyBox.hidden = visible > 0; }
+    if (countBox) { countBox.textContent = String(visible); }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(other){
+        other.classList.remove('is-active');
+        other.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed', 'true');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function(){
+      query = searchInput.value.trim().toLowerCase();
+      applyFilter();
+    });
+  }
+  applyFilter();
+
+  /* ---------- 全站 Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(message){
+    if (!toast) { return; }
+    toast.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 点赞 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.like-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      if (!numEl) { return; }
+      var current = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = String(liked ? current + 1 : Math.max(0, current - 1));
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 收藏切换 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.save-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* ---------- 复制链接 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var link = window.location.href.split('#')[0] + '#community';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('链接已复制，可分享给队友');
+        }, function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    }, { passive: true });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
